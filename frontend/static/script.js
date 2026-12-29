@@ -60,6 +60,12 @@ $("scan").onclick = async () => {
     if (!response.ok) return add(box, "p", r.error);
     add(box, "div", `${r.score}/100`, `score ${r.label}`);
     add(box, "h2", r.label, r.label);
+        const advice = {
+      Safe: "No warning signs found, but stay careful with unexpected messages.",
+      Suspicious: "Verify with the sender through an official website or number before you act.",
+      Malicious: "Do not click links, pay money or share OTPs. Block and report the sender."
+    };
+    add(box, "p", advice[r.label]);
     add(box, "div", "", `meter ${r.label}`).style.width = `${r.score}%`;
     const list = add(box, "ul");
     for (const x of r.reasons) add(list, "li", `${x.reason}: "${x.match}"`);
