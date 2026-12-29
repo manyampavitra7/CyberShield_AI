@@ -1,5 +1,6 @@
 # CyberShield AI (PS 01)
-
+## Demo video
+[Watch the demo] https://drive.google.com/file/d/1xC5CTk6XBra6422DnqRPukVW1Zx0EXOk/view?usp=drive_link
 ## Run it (Windows, VS Code terminal)
 1. Install Python (tick "Add Python to PATH") and VS Code with the Python extension.
 2. Unzip, then in VS Code: File > Open Folder > CyberShield_AI (the folder that contains app.py).
