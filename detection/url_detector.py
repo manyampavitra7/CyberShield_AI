@@ -82,7 +82,8 @@ def check_url(url):
         normal = name.translate(str.maketrans("0135", "oles"))
         for brand in BRANDS:
             # short names like 'sbi' must be a whole token, to avoid false alarms
-            mentioned = brand in tokens or (len(brand) > 4 and brand in host)
+            mentioned = brand in tokens or (len(brand) > 4 and any(
+                t.startswith(brand) for t in tokens))
             lookalike = len(brand) > 4 and name != brand and (
                 normal == brand or SequenceMatcher(None, name, brand).ratio() >= 0.83)
             if mentioned or lookalike:
