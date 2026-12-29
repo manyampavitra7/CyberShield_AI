@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const colors = { Safe: "#4ade80", Suspicious: "#facc15", Malicious: "#f87171" };
 
 // textContent (never innerHTML) so scanned text cannot run code in the page
 function add(parent, tag, text = "", className = "") {
@@ -8,18 +9,33 @@ function add(parent, tag, text = "", className = "") {
   return parent.appendChild(el);
 }
 
+function highlight(parent, text, reasons) {
+  const words = reasons.map(x => String(x.match || "")).filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!words.length) return;
+  add(parent, "h3", "Highlighted text");
+  const p = add(parent, "p", "", "preview");
+  text.split(new RegExp(`(${words.join("|")})`, "gi"))
+    .forEach((part, i) => add(p, i % 2 ? "mark" : "span", part));
+}
+
 async function loadDashboard() {
   const data = await (await fetch("/api/history")).json();
-  const labels = ["Safe", "Suspicious", "Malicious"];
+  const labels = Object.keys(colors);
   const total = labels.reduce((sum, l) => sum + (data.counts[l] || 0), 0);
   $("chart").replaceChildren();
   add($("chart"), "p", `Total scans: ${total}`);
-  for (const label of labels) {
-    const n = data.counts[label] || 0;
-    const row = add($("chart"), "div", "", label);
-    add(row, "div", `${label}: ${n}`);
-    add(row, "div", "", "bar").style.width = `${total ? (n / total) * 100 : 0}%`;
+  if (total) {
+    let end = 0;
+    const slices = labels.map(l => {
+      const start = end;
+      end += (data.counts[l] || 0) / total * 100;
+      return `${colors[l]} ${start}% ${end}%`;
+    });
+    add($("chart"), "div", "", "pie").style.background = `conic-gradient(${slices.join(",")})`;
   }
+  for (const l of labels) add($("chart"), "p", `● ${l}: ${data.counts[l] || 0}`, l);
   $("history").replaceChildren();
   for (const h of data.history) {
     const tr = add($("history"), "tr");
@@ -30,24 +46,31 @@ async function loadDashboard() {
 
 $("scan").onclick = async () => {
   const box = $("result");
+  const text = $("text").value.trim();
   box.hidden = false;
   box.replaceChildren();
+  $("scan").disabled = true;
   try {
     const response = await fetch("/api/scan", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: $("type").value, text: $("text").value })
+      body: JSON.stringify({ type: $("type").value, text })
     });
     const r = await response.json();
     if (!response.ok) return add(box, "p", r.error);
-    add(box, "h2", `${r.label} - risk score ${r.score}/100`, r.label);
+    add(box, "div", `${r.score}/100`, `score ${r.label}`);
+    add(box, "h2", r.label, r.label);
+    add(box, "div", "", `meter ${r.label}`).style.width = `${r.score}%`;
     const list = add(box, "ul");
     for (const x of r.reasons) add(list, "li", `${x.reason}: "${x.match}"`);
     if (!r.reasons.length) add(list, "li", "No warning signs found. This does not guarantee it is safe.");
+    highlight(box, text, r.reasons);
     for (const l of r.links) add(box, "p", `Link ${l.url}: ${l.label} (${l.score})`, l.label);
     await loadDashboard();
   } catch {
     add(box, "p", "Cannot reach the server. Is app.py still running?");
+  } finally {
+    $("scan").disabled = false;
   }
 };
 

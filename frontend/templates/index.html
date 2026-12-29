@@ -8,8 +8,16 @@
 </head>
 <body>
 <main>
-  <h1>CyberShield AI</h1>
-  <p>Phishing and fraud detection for links, emails and SMS</p>
+  <header>
+    <div class="logo">🛡️</div>
+    <h1>CyberShield AI</h1>
+    <p>Check links, emails and SMS for phishing and fraud</p>
+    <div class="tags">
+      <span>Risk score</span>
+      <span>Clear reasons</span>
+      <span>Scan history</span>
+    </div>
+  </header>
 
   <section>
     <select id="type" aria-label="Input type">
@@ -19,6 +27,7 @@
     </select>
     <textarea id="text" rows="5" aria-label="Content to scan" placeholder="Paste it here. Do not open suspicious links."></textarea>
     <button id="scan">Scan</button>
+        <small>Tip: never share your OTP, PIN or password with anyone.</small>
   </section>
 
   <section id="result" hidden></section>

@@ -9,3 +9,18 @@ button { background: #2563eb; color: white; cursor: pointer; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { text-align: left; padding: 6px; border-bottom: 1px solid #334155; }
 li, td { overflow-wrap: anywhere; }
+.score { font-size: 48px; font-weight: bold; text-align: center; }
+#result h2 { text-align: center; margin: 4px 0; }
+.meter { height: 12px; border-radius: 6px; background: currentColor; }
+.pie { width: 180px; height: 180px; border-radius: 50%; margin: auto; }
+.preview { white-space: pre-wrap; overflow-wrap: anywhere; }
+mark { background: #facc15; color: #0f172a; border-radius: 3px; }
+header { text-align: center; padding: 16px 0 0; }
+header h1 { margin: 4px 0; font-size: 36px; color: #60a5fa; }
+header p { margin: 4px 0 12px; color: #94a3b8; }
+.logo { font-size: 48px; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tags span { border: 1px solid #334155; border-radius: 20px; padding: 4px 12px; font-size: 13px; }
+small { color: #94a3b8; }
+button:hover { background: #1d4ed8; }
+button:disabled { opacity: 0.5; cursor: wait; }
