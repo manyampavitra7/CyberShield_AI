@@ -89,3 +89,18 @@ section button, section #scan ~ button:nth-of-type(n) {
 section #scan { background: #14b8a6; color: #021211; }
 section #scan ~ button:nth-of-type(2) { color: #fca5a5; border-color: #ef4444; }
 button:focus-visible { outline: 3px solid white; outline-offset: -6px; }
+/* Photo background with dark overlay */
+body::before {
+  background-image: linear-gradient(rgba(2,8,20,0.78), rgba(2,8,20,0.9)), url("bg.jpg");
+  background-size: cover;
+  background-position: center;
+  animation: none;
+}
+.logo svg { width: 64px; height: 72px; }
+/* Network background */
+body::before {
+  background-image: url("bg.jpg?v=2");
+  background-size: cover;
+  background-position: center;
+  animation: none;
+}
