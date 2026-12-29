@@ -92,7 +92,7 @@ def check_url(url):
 
     hits = [w for w in WORDS if w in (host + parts.path + "?" + parts.query).lower()]
     if hits and not official:
-        found.append((min(10 * len(hits), 25), "Sensitive words in the link", ", ".join(hits)))
+        found.append((min(15 * len(hits), 35), "Sensitive words in the link", ", ".join(hits)))
     if len(url) > 100:
         found.append((10, "Very long URL", url[:40] + "..."))
     if parts.path.lower().endswith((".apk", ".exe")):

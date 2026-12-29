@@ -16,3 +16,14 @@ sms,You have won a prize! Claim now at http://bit.ly/x9,bad
 sms,Urgent: share the OTP to stop your card being blocked,bad
 sms,"Reaching in ten minutes, wait at the gate",safe
 sms,"Hello sir, I can get you a government job for a fee. Reply yes.",bad
+
+url,https://www.flipkart.com,safe
+url,https://www.wikipedia.org,safe
+url,https://github.com/login,safe
+url,https://www.pineapple.com,safe
+url,https://s3.amazonaws.com,safe
+url,http://flipkart-offers.xyz/claim,bad
+url,http://example.com/bank.apk,bad
+url,http://192.168.1.1/verify,bad
+url,http://paytm-kyc-update.top/login,bad
+url,https://refund-status.example/otp,bad
