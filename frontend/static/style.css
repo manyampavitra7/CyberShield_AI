@@ -24,3 +24,19 @@ header p { margin: 4px 0 12px; color: #94a3b8; }
 small { color: #94a3b8; }
 button:hover { background: #1d4ed8; }
 button:disabled { opacity: 0.5; cursor: wait; }
+body { background: linear-gradient(160deg, #0f172a, #1e1b4b) fixed; min-height: 100vh; }
+section { border: 1px solid #334155; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+header h1 { background: linear-gradient(90deg, #38bdf8, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Scan, scam example, safe example, clear */
+#scan { background: linear-gradient(90deg, #2563eb, #7c3aed); font-weight: bold; }
+#scan ~ button:nth-of-type(2) { background: #b91c1c; }
+#scan ~ button:nth-of-type(3) { background: #15803d; }
+#scan ~ button:nth-of-type(4) { background: #475569; }
+button:hover { filter: brightness(1.15); }
+
+/* Result label shown as a badge */
+#result h2 { width: fit-content; margin: 8px auto; padding: 4px 20px; border: 2px solid currentColor; border-radius: 30px; }
+#result:has(h2.Safe) { border-color: #4ade80; }
+#result:has(h2.Suspicious) { border-color: #facc15; }
+#result:has(h2.Malicious) { border-color: #f87171; }

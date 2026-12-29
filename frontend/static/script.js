@@ -66,6 +66,7 @@ $("scan").onclick = async () => {
       Malicious: "Do not click links, pay money or share OTPs. Block and report the sender."
     };
     add(box, "p", advice[r.label]);
+        if (r.label === "Malicious") add(box, "p", "Lost money to fraud? Call 1930 or report at cybercrime.gov.in");
     add(box, "div", "", `meter ${r.label}`).style.width = `${r.score}%`;
     const list = add(box, "ul");
     for (const x of r.reasons) add(list, "li", `${x.reason}: "${x.match}"`);
@@ -81,3 +82,29 @@ $("scan").onclick = async () => {
 };
 
 loadDashboard();
+// Example and Clear buttons
+function fill(type, text) {
+  $("type").value = type;
+  $("text").value = text;
+  $("result").hidden = true;
+}
+
+const card = $("scan").parentElement;
+add(card, "button", "Try a scam example").onclick = () =>
+  fill("sms", "URGENT: Your bank account will be blocked today. Verify your OTP now at http://paypa1.com/login");
+add(card, "button", "Try a safe example").onclick = () =>
+  fill("sms", "Hi, are we still meeting at 5 pm in the library to practise our demo?");
+add(card, "button", "Clear").onclick = () => fill($("type").value, "");
+
+// "Scanning..." text while the scan runs
+const runScan = $("scan").onclick;
+$("scan").onclick = async () => {
+  $("scan").textContent = "Scanning...";
+  $("scan").disabled = true;
+  try {
+    await runScan();
+  } finally {
+    $("scan").textContent = "Scan";
+    $("scan").disabled = false;
+  }
+};
