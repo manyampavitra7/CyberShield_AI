@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap");
 body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; }
 main { max-width: 760px; margin: auto; padding: 16px; }
 section { background: #1e293b; border-radius: 12px; padding: 16px; margin: 16px 0; }
@@ -68,3 +69,23 @@ body::before {
   background-size: 220px 220px;
   animation: none;
 }
+/* Security console theme */
+body { font-family: Rajdhani, system-ui, sans-serif; font-size: 18px; color: #d1fae5; background: radial-gradient(circle at top, #06382f, #020a0a 70%) fixed; }
+body::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' fill='none' stroke='rgb(45,212,191)' opacity='0.14'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+}
+h1, h2, .score { font-family: Orbitron, system-ui, sans-serif; letter-spacing: 1px; }
+header h1 { background: none; color: #2dd4bf; text-shadow: 0 0 18px rgba(45,212,191,0.6); }
+section { background: rgba(4,24,22,0.92); border: 1px solid #115e59; border-radius: 4px; }
+select, textarea, input { background: #021211; color: #d1fae5; border: 1px solid #14b8a6; border-radius: 4px; }
+
+/* Angled neon buttons */
+section button, section #scan ~ button:nth-of-type(n) {
+  font-family: Orbitron, system-ui, sans-serif; font-size: 14px;
+  background: #042f2e; color: #5eead4; border: 2px solid #14b8a6; border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+section #scan { background: #14b8a6; color: #021211; }
+section #scan ~ button:nth-of-type(2) { color: #fca5a5; border-color: #ef4444; }
+button:focus-visible { outline: 3px solid white; outline-offset: -6px; }
