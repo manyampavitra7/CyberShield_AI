@@ -62,3 +62,9 @@ body::before {
 @keyframes grid { to { background-position: 0 40px, 40px 0; } }
 section { background: rgba(30,41,59,0.85); }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+/* Cybersecurity background: shields, locks, circuits */
+body::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='rgb(96,165,250)' stroke-width='2' opacity='0.18'%3E%3Cpath d='M50 25l25 10v20c0 18-12 30-25 36-13-6-25-18-25-36V35z'/%3E%3Cpath d='M39 56l8 8 15-16'/%3E%3Crect x='140' y='135' width='44' height='34' rx='5'/%3E%3Cpath d='M149 135v-10a13 13 0 0 1 26 0v10M162 148v9'/%3E%3Cpath d='M110 40h40l20 20h30M20 160h40l20 20h30M120 100h50'/%3E%3Ccircle cx='205' cy='60' r='5'/%3E%3Ccircle cx='115' cy='180' r='5'/%3E%3Ccircle cx='115' cy='100' r='5'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: none;
+}
