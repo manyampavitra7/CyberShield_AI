@@ -1,0 +1,18 @@
+type,text,expected
+url,https://www.google.com,safe
+url,https://github.com/login,safe
+url,https://www.amazon.in/orders,safe
+url,https://en.wikipedia.org/wiki/Phishing,safe
+url,http://paypa1.com/login,bad
+url,http://192.168.4.20/verify/account,bad
+url,http://sbi-kyc-update.xyz,bad
+url,https://paypal.com@evil.example/verify,bad
+url,http://amazon.reward-claim.top/free,bad
+email,"Hi team, the review meeting is moved to 3 pm tomorrow.",safe
+email,"Dear customer, your account is suspended. Verify your password immediately at http://paypa1.com/login",bad
+email,Attached is the invoice we discussed. Let me know if anything looks wrong.,safe
+sms,Your OTP is 118822. Do not share it with anyone.,safe
+sms,You have won a prize! Claim now at http://bit.ly/x9,bad
+sms,Urgent: share the OTP to stop your card being blocked,bad
+sms,"Reaching in ten minutes, wait at the gate",safe
+sms,"Hello sir, I can get you a government job for a fee. Reply yes.",bad

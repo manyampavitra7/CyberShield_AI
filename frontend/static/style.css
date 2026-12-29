@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; }
+main { max-width: 760px; margin: auto; padding: 16px; }
+section { background: #1e293b; border-radius: 12px; padding: 16px; margin: 16px 0; }
+select, textarea, button { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; }
+button { background: #2563eb; color: white; cursor: pointer; }
+.Safe { color: #4ade80; } .Suspicious { color: #facc15; } .Malicious { color: #f87171; }
+.bar { height: 14px; border-radius: 7px; background: currentColor; min-width: 2px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px; border-bottom: 1px solid #334155; }
+li, td { overflow-wrap: anywhere; }

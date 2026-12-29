@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberShield AI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>CyberShield AI</h1>
+  <p>Phishing and fraud detection for links, emails and SMS</p>
+
+  <section>
+    <select id="type" aria-label="Input type">
+      <option value="url">Website URL</option>
+      <option value="email">Email</option>
+      <option value="sms">SMS</option>
+    </select>
+    <textarea id="text" rows="5" aria-label="Content to scan" placeholder="Paste it here. Do not open suspicious links."></textarea>
+    <button id="scan">Scan</button>
+  </section>
+
+  <section id="result" hidden></section>
+
+  <section>
+    <h2>Dashboard</h2>
+    <div id="chart"></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Time</th><th>Type</th><th>Content</th><th>Score</th><th>Result</th></tr></thead>
+        <tbody id="history"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="/static/script.js"></script>
+</body>
+</html>
