@@ -27,3 +27,15 @@ url,http://example.com/bank.apk,bad
 url,http://192.168.1.1/verify,bad
 url,http://paytm-kyc-update.top/login,bad
 url,https://refund-status.example/otp,bad
+sms,"Your electricity connection will be cut tonight, contact the officer on 9XXXXXXXXX",bad
+sms,"Dad I am in trouble, please transfer 5000 to this number",bad
+sms,"Your parcel could not be delivered, pay Rs 25 to reschedule",bad
+sms,"Earn 3000 daily by liking videos, message us on Telegram",bad
+email,"Your mailbox is almost full. Sign in within today to keep receiving mail",bad
+sms,"Your KYC is complete. No further action is needed.",safe
+sms,"Rs 1200 credited to your account as refund from Amazon",safe
+email,"Please update the project report and send it by Friday",safe
+sms,"Congrats on your new job! Party when?",safe
+url,https://www.sbi.co.in,safe
+url,http://netflix-billing-help.click,bad
+url,https://bit.ly/3abcXyz,bad
