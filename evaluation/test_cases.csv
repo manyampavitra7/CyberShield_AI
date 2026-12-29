@@ -39,3 +39,9 @@ sms,"Congrats on your new job! Party when?",safe
 url,https://www.sbi.co.in,safe
 url,http://netflix-billing-help.click,bad
 url,https://bit.ly/3abcXyz,bad
+email,"Your payroll details need confirmation. Reply with your bank account number today",bad
+email,"We noticed a new login to your account. Reset your password at http://microsoft-security-check.top",bad
+email,"The invoice is overdue. Open the attached file and pay immediately to avoid penalty",bad
+email,"Reminder: team standup is at 10 am tomorrow",safe
+email,"Your flight booking is confirmed. The ticket is attached",safe
+email,"HR has published the holiday list for next year",safe
