@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 BRANDS = {
     "paypal": {"paypal.com"},
     "google": {"google.com", "google.co.in"},
-    "amazon": {"amazon.com", "amazon.in"},
+    "amazon": {"amazon.com", "amazon.in", "amazonaws.com"},
     "microsoft": {"microsoft.com", "live.com"},
     "apple": {"apple.com"},
     "sbi": {"sbi.co.in", "onlinesbi.sbi", "sbi.bank.in"},
@@ -16,10 +16,16 @@ BRANDS = {
     "icici": {"icicibank.com", "icici.bank.in"},
     "paytm": {"paytm.com"},
     "netflix": {"netflix.com"},
+    "flipkart": {"flipkart.com"},
+    "phonepe": {"phonepe.com"},
+    "whatsapp": {"whatsapp.com"},
+    "instagram": {"instagram.com"},
+    "facebook": {"facebook.com"},
+    "axisbank": {"axisbank.com", "axis.bank.in"},
 }
 SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "rb.gy"}
 RISKY_TLDS = {"xyz", "top", "tk", "ml", "cf", "gq", "click", "zip", "work", "rest"}
-WORDS = ["login", "verify", "secure", "update", "account", "kyc", "reward", "free", "password"]
+WORDS = ["login", "verify", "secure", "update", "account", "kyc", "reward", "free", "password", "otp", "claim", "refund"]
 TWO_PART = {"co.in", "co.uk", "org.in", "gov.in", "ac.in", "com.au", "bank.in"}
 
 
@@ -88,4 +94,13 @@ def check_url(url):
         found.append((min(10 * len(hits), 25), "Sensitive words in the link", ", ".join(hits)))
     if len(url) > 100:
         found.append((10, "Very long URL", url[:40] + "..."))
+    if parts.path.lower().endswith((".apk", ".exe")):
+        found.append((30, "Link downloads an app or program file", parts.path))
+    try:
+        port = parts.port
+    except ValueError:
+        found.append((30, "Invalid port number", parts.netloc))
+    else:
+        if port not in (None, 80, 443):
+            found.append((15, "Unusual port number", str(port)))
     return found
